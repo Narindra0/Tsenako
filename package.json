@@ -1,0 +1,16 @@
+{
+  "name": "bar-ako",
+  "version": "1.0.0",
+  "description": "Application de gestion d'épicerie/bar (Madagascar)",
+  "private": true,
+  "scripts": {
+    "start": "concurrently -n server,client -c blue,green \"cd server && npm run start\" \"cd client && npm run dev\"",
+    "dev": "concurrently -n server,client -c blue,green \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "build": "cd client && npm run build",
+    "typecheck": "cd server && npm run typecheck",
+    "test": "cd server && npx tsx src/test-integration.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
